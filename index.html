@@ -2,10 +2,17 @@
 <html>
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
       body {
         font-family: Arial;
         background-color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
       }
 
       .calculation {
@@ -13,7 +20,6 @@
         font-size: 45px;
         margin-top: 15px;
         margin-bottom: 5px;
-        /* border: 2px solid rgba(0, 128, 0, 0.509); */
         border-radius: 10px;
         width: fit-content;
       }
@@ -42,7 +48,7 @@
         font-size: 17px;
       }
 
-      .calc-line{
+      .calc-line {
         border: 1px solid white;
         border-radius: 20px;
         max-width: fit-content;
@@ -50,17 +56,17 @@
         box-shadow: whitesmoke -1px 0px 0px 4px;
       }
 
-      .theme{
+      .theme {
         color: white;
         border: none;
-         height: 60px;
+        height: 60px;
         width: 60px;
         border-radius: 60px;
         background-color: black;
         cursor: pointer;
       }
 
-            /* === Media Query for Mobile View === */
+      /* === Media Query for Mobile View === */
       @media (max-width: 768px) {
         body {
           justify-content: flex-start;
@@ -90,161 +96,113 @@
     </style>
   </head>
   <body id="body">
-    <!-- Create an element to display the calculation. -->
- 
-
-
+    <p class="js-calculation calculation" id="calculation"></p>
     <br>
 
-      <div class="calc-line">
+    <div class="calc-line">
 
-        
-       <p class="js-calculation calculation" id="calculation"></p>
-       <br>
-        <button class="calculator-button gray-button" onclick="
+      <br>
+      <button class="calculator-button gray-button" onclick="
         updateCalculation('1');
       ">1</button>
-
       <button class="calculator-button gray-button" onclick="
         updateCalculation('2');
       ">2</button>
-
       <button class="calculator-button gray-button" onclick="
         updateCalculation('3');
       ">3</button>
-
       <button class="calculator-button orange-button" onclick="
         updateCalculation(' + ');
       ">+</button>
-    <br>
+      <br>
 
-    <br>
+      <br>
       <button class="calculator-button gray-button" onclick="
         updateCalculation('4');
       ">4</button>
-
       <button class="calculator-button gray-button" onclick="
         updateCalculation('5');
       ">5</button>
-
       <button class="calculator-button gray-button" onclick="
         updateCalculation('6');
       ">6</button>
-
       <button class="calculator-button orange-button" onclick="
         updateCalculation(' - ');
       ">-</button>
-    <br>
+      <br>
 
-    <br>
+      <br>
       <button class="calculator-button gray-button" onclick="
         updateCalculation('7');
       ">7</button>
-
       <button class="calculator-button gray-button" onclick="
         updateCalculation('8');
       ">8</button>
-
       <button class="calculator-button gray-button" onclick="
         updateCalculation('9');
       ">9</button>
-
       <button class="calculator-button orange-button" onclick="
         updateCalculation(' * ');
       ">x</button>
-    <br>
+      <br>
 
-   <br>
+      <br>
       <button class="calculator-button gray-button" onclick="
         updateCalculation('0');
       ">0</button>
-
       <button class="calculator-button gray-button" onclick="
         updateCalculation('.');
       ">.</button>
-
       <button class="calculator-button gray-button" onclick="
         calculation = eval(calculation);
-
-        // Display the calculation on the page
-        // instead of console.log
         displayCalculation();
-
         localStorage.setItem('calculation', calculation);
       ">=</button>
-
       <button class="calculator-button orange-button" onclick="
         updateCalculation(' / ');
       ">/</button>
-    
-    <br>
-    <br>
+      
+      <br>
+      <br>
       <button class="calculator-button gray-button clear-button" onclick="
         calculation = '';
-
-        // Display the calculation on the page
-        // instead of console.log
         displayCalculation();
-
         localStorage.setItem('calculation', calculation);
       ">Clear</button>
-
-      <button onclick="clickMe()"
-        class="theme">
+      <button onclick="clickMe()" class="theme">
         Theme
       </button>
-
-      <button onclick="clickMe2()"
-        class="theme">
+      <button onclick="clickMe2()" class="theme">
         Theme2
       </button>
-      </div>
-
+    </div>
 
     <script>
       let calculation = localStorage.getItem('calculation') || '';
-
-      // Display the calculation when the page first loads.
       displayCalculation();
 
       function updateCalculation(value) {
         calculation += value;
-
-        // Display the calculation on the page
-        // instead of console.log
         displayCalculation();
-
         localStorage.setItem('calculation', calculation);
       }
 
       function displayCalculation() {
-        document.querySelector('.js-calculation')
-          .innerHTML = calculation;
+        document.querySelector('.js-calculation').innerHTML = calculation;
       }
 
-      function clickMe (){
-        let body = document.getElementById('body')
-        let calculation = document.getElementById('calculation')
-
-        //  localStorage.setItem('clickMe')
-
-        // console.log()
-        
-        body.style.backgroundColor = 'black'
-        calculation.style.color = 'white'
+      function clickMe() {
+        let body = document.getElementById('body');
+        let calculation = document.getElementById('calculation');
+        body.style.backgroundColor = 'black';
+        calculation.style.color = 'white';
       }
 
-      function clickMe2 (){
-        let body = document.getElementById('body')
-
-        let calculation = document.getElementById('calculation')
-
-        //  localStorage.setItem('clickMe')
-
-        // console.log()
-        
-        body.style.backgroundColor = 'white'
-        calculation.style.color = 'black'
+      function clickMe2() {
+        let body = document.getElementById('body');
+        let calculation = document.getElementById('calculation');
+        body.style.backgroundColor = 'white';
+        calculation.style.color = 'black';
       }
     </script>
   </body>
